@@ -1,0 +1,7 @@
+flask
+numpy
+pillow
+joblib
+scikit-learn==1.8.0
+scikit-image
+tensorflow

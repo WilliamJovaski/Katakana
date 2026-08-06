@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HiraDraw — Learn to Draw Hiragana with AI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;700&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+<body>
+  <div class="bg-scene">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <div class="stripe-bg"></div>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg top-nav py-0">
+    <div class="container-fluid px-4">
+
+        <a class="navbar-brand nav-logo p-0" href="#">
+            <div class="footer-logo">あ Hira<span>Draw</span></div>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarMain"
+                aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav nav-links mb-2 mb-lg-0 d-none d-lg-flex">
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#pipeline">How It Works</a></li>
+                <li class="nav-item"><a class="nav-link" href="#tech">Tech Stack</a></li>
+                <li class="nav-item"><a class="nav-link" href="#dev">Developer</a></li>
+            </ul>
+            <div class="nav-right d-none d-lg-flex align-items-center gap-2">
+                <button class="btn-theme" id="themeToggle" onclick="toggleTheme()">
+                    <span id="themeIcon">☀</span>
+                    <span id="themeLabel">Light</span>
+                </button>
+            </div>
+            <div class="d-lg-none w-100 mt-2">
+                <div class="accordion accordion-flush" id="mobileNavAccordion">
+
+                    <div class="accordion accordion-flush" id="mobileNavAccordion">
+                    <div class="nav-acc-item">
+                        <a href="#about" class="nav-acc-direct" onclick="closeNav()">About</a>
+                    </div>
+                    <div class="accordion-item nav-acc-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button nav-acc-btn collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#accPipeline">
+                                How It Works
+                            </button>
+                        </h2>
+                        <div id="accPipeline" class="accordion-collapse collapse" data-bs-parent="#mobileNavAccordion">
+                            <div class="accordion-body nav-acc-body">
+                                <a href="#data" class="nav-acc-link" onclick="closeNav()">Dataset</a>
+                                <a href="#EDA" class="nav-acc-link" onclick="closeNav()">EDA</a>
+                                <a href="#prepro" class="nav-acc-link" onclick="closeNav()">Preprocessing</a>
+                                <a href="#train" class="nav-acc-link" onclick="closeNav()">Model Training</a>
+                                <a href="#eval" class="nav-acc-link" onclick="closeNav()">Evaluation</a>
+                                <a href="#demo" class="nav-acc-link" onclick="closeNav()">Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="nav-acc-item">
+                        <a href="#tech" class="nav-acc-direct" onclick="closeNav()">Tech Stack</a>
+                    </div>
+                    <div class="nav-acc-item">
+                        <a href="#dev" class="nav-acc-direct" onclick="closeNav()">Developer</a>
+                    </div>
+                </div>
+
+                </div>
+                <div class="nav-acc-bottom">
+                    <button class="btn-theme w-100 justify-content-center" onclick="toggleTheme()">
+                        <span id="themeIconMobile">☀</span>
+                        <span id="themeIconMobileLabel">Light Mode</span>
+                    </button>
+                </div>
+            </div>
+          </div>
+      </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-kana-bg"><span>あいうえお</span></div>
+    <h1>Draw. Predict.<br><em>Learn</em> <span class="teal">Hiragana.</span></h1>
+    <p class="hero-desc">HiraDraw uses machine learning and deep learning to recognize handwritten hiragana characters in real-time. Draw on the canvas, and our AI tells you what character it thinks you drew, instantly!</p>
+    <div class="hero-actions">
+      <a class="btn-cta" href="{{ url_for('write_demo') }}">Try the Demo</a>
+      <a class="btn-outline" href="#pipeline">How It Works</a>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-text">
+        <div class="section-label">About the Project</div>
+        <h2 class="section-heading">What is HiraDraw?</h2>
+        <p>HiraDraw is an AI-powered web application that helps you learn to write hiragana, the foundational Japanese writing system. Using your mouse or touchscreen, draw a character and our models predict what you wrote.</p>
+        <p>Built as a machine learning project, HiraDraw compares three classic and deep learning approaches: SVM, KNN, and CNN. You can switch between models and see how each one performs on your handwriting.</p>
+      </div>
+        <h2 class="model-heading">Models : </h2>
+        <div class="about-models">
+          <div class="model-row">
+            <div class="model-icon svm">SVM</div>
+            <div class="model-info">
+              <div class="model-name">Support Vector Machine</div>
+              <div class="model-desc">RBF kernel, excellent for small datasets</div>
+            </div>
+          </div>
+          <div class="model-row">
+            <div class="model-icon knn">KNN</div>
+            <div class="model-info">
+              <div class="model-name">K-Nearest Neighbors</div>
+              <div class="model-desc">Distance-based, interpretable results</div>
+            </div>
+          </div>
+          <div class="model-row">
+            <div class="model-icon cnn">CNN</div>
+            <div class="model-info">
+              <div class="model-name">Convolutional Neural Net</div>
+              <div class="model-desc">Deep features, highest accuracy</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- PIPELINE -->
+  <section id="pipeline">
+    <div class="section-inner">
+      <div class="section-label">Methodology</div>
+      <h2 class="section-heading">How it works</h2>
+      <p class="section-sub">From raw pixel data to real-time character prediction.</p>
+
+      <div class="pipeline-steps">
+
+        <!-- STEP 1: Dataset -->
+         <section id="data">
+           <div class="pipeline-step">
+             <div class="step-num-col"><div class="step-circle">1</div></div>
+             <div class="step-content">
+               <div class="step-tag">Dataset</div>
+               <div class="step-title">Data Collection</div>
+               <div class="step-desc">We use the <strong>Kuzushiji-49 (K49)</strong> datasets, which are large-scale collections of handwritten Japanese characters contributed by native writers. Together, they cover all 46 basic hiragana characters plus their variants.</div>
+               <div class="step-cards">
+                 <div class="step-card">
+                   <div class="step-card-label">Dataset</div>
+                   <div class="step-card-val">K49</div>
+                   <div class="step-card-sub">Kuzushiji-49</div>
+                 </div>
+                 <div class="step-card">
+                   <div class="step-card-label">Characters</div>
+                   <div class="step-card-val">46+</div>
+                   <div class="step-card-sub">Hiragana classes</div>
+                 </div>
+                 <div class="step-card">
+                   <div class="step-card-label">Samples</div>
+                   <div class="step-card-val">Approx. 270k</div>
+                   <div class="step-card-sub">Total images</div>
+                 </div>
+                 <div class="step-card">
+                   <div class="step-card-label">Resolution</div>
+                   <div class="step-card-val">28×28</div>
+                   <div class="step-card-sub">Grayscale px</div>
+                 </div>
+               </div>
+             </div>
+           </div>
+         </section>
+
+        <!-- STEP 2: EDA -->
+         <section id="EDA">
+           <div class="pipeline-step">
+             <div class="step-num-col"><div class="step-circle">2</div></div>
+             <div class="step-content">
+               <div class="step-tag">EDA</div>
+               <div class="step-title">Exploratory Data Analysis</div>
+               <div class="step-desc">Before modeling, we analyzed class distribution, pixel intensity patterns, and stroke density per character. Visualizations helped identify class imbalances and visually similar characters (like い vs り) that might confuse the models.</div>
+               <div class="eda-grid">
+                 <div class="eda-card">
+                   <div class="eda-card-top">
+                     <div class="eda-card-label">Intra-class variance</div>
+                   </div>
+                   <div class="eda-card-val">High</div>
+                   <div style="font-size:11px;color:var(--text3);margin-bottom:8px">Pixel σ > 90 across all classes</div>
+                 </div>
+                 
+                 <div class="eda-card">
+                   <div class="eda-card-top">
+                     <div class="eda-card-label">Recognizable mean images</div>
+                   </div>
+                   <div class="eda-card-val">Sharp</div>
+                   <div style="font-size:11px;color:var(--text3);margin-bottom:8px">Mean image for all 5 classes</div>
+                 </div>
+   
+                 <div class="eda-card">
+                   <div class="eda-card-top">
+                     <div class="eda-card-label">Class imbalance</div>
+                   </div>
+                   <div class="eda-card-val">15x</div>
+                   <div style="font-size:11px;color:var(--text3);margin-bottom:8px">Min 392, max 6,000 samples</div>
+                 </div>
+
+                 <div class="eda-card">
+                   <div class="eda-card-top">
+                     <div class="eda-card-label">Cluster Separation</div>
+                   </div>
+                   <div class="eda-card-val">Partial</div>
+                   <div style="font-size:11px;color:var(--text3);margin-bottom:8px">Non-zero centroid distances in 2D</div>
+                 </div>
+
+                 <div class="eda-card">
+                   <div class="eda-card-top">
+                     <div class="eda-card-label">Null Pixels</div>
+                   </div>
+                   <div class="eda-card-val">69.4%</div>
+                   <div style="font-size:11px;color:var(--text3);margin-bottom:8px">Bimodal distribution at 0 and 255</div>
+                 </div>
+               </div>
+             </div>
+           </div>
+         </section>
+
+        <!-- STEP 3: Preprocessing -->
+        <section id="prepro">
+          <div class="pipeline-step">
+            <div class="step-num-col"><div class="step-circle">3</div></div>
+            <div class="step-content">
+              <div class="step-tag">Preprocessing</div>
+              <div class="step-title">Data Preprocessing</div>
+              <div class="step-desc">Raw images go through a normalization pipeline: resize to 28×28, grayscale conversion, pixel normalization to [0,1], centering the character within the canvas, and flattening to a 784-dimensional feature vector for SVM/KNN, or keeping the 2D structure for CNN.</div>
+              
+              <h2 class="prepro-tag">HOG + SVM : </h2>
+
+              <div class="step-cards">
+                <div class="step-card">
+                  <div class="step-card-label">Image Cleaning</div>
+                  <div class="step-card-val">Noise Reduced</div>
+                  <div class="step-card-sub">Images normalized and background noise reduced to ensure consistent input quality.</div>
+                </div>
+  
+                <div class="step-card">
+                  <div class="step-card-label">Feature Engineering</div>
+                  <div class="step-card-val">HOG Features</div>
+                  <div class="step-card-sub">Extracted descriptors using 4x4 cells and 9 orientation bins to capture stroke directions.</div>
+                </div>
+  
+                <div class="step-card">
+                  <div class="step-card-label">Data Partition</div>
+                  <div class="step-card-val">80/20 Split</div>
+                  <div class="step-card-sub">Stratified train-validation split to maintain class proportions before modeling.</div>
+                </div>
+              </div>
+
+              <h2 class="prepro-tag">PCA + K-Nearest Neighbors (KNN) :</h2>
+
+              <div class="step-cards">
+                <div class="step-card">
+                  <div class="step-card-label">Data Normalization</div>
+                  <div class="step-card-val">Range [0, 1]</div>
+                  <div class="step-card-sub">Raw pixel intensities are normalized to the [0, 1] range. No validation split was needed for this baseline.</div>
+                </div>
+  
+                <div class="step-card">
+                  <div class="step-card-label">Feature Engineering</div>
+                  <div class="step-card-val">PCA (60 PCs)</div>
+                  <div class="step-card-sub">PCA reduced the 784-dimensional image vectors down to 60 principal components to optimize memory usage.</div>
+                </div>
+  
+                <div class="step-card">
+                  <div class="step-card-label">Data Integrity</div>
+                  <div class="step-card-val">Leakage Check</div>
+                  <div class="step-card-sub">PCA was fitted strictly on the training data only to guarantee there is absolutely no data leakage.</div>
+                </div>
+              </div>
+
+              <h2 class="prepro-tag">Convolutional Neural Network (CNN) : </h2>
+
+              <div class="step-cards">
+                <div class="step-card">
+                  <div class="step-card-label">Input Shape</div>
+                  <div class="step-card-val">28x28x1 px</div>
+                  <div class="step-card-sub">Images normalized and reshaped to 28x28x1 tensors to provide the single-channel grayscale structure required by CNN.</div>
+                </div>
+  
+                <div class="step-card">
+                  <div class="step-card-label">Data Split</div>
+                  <div class="step-card-val">90/10 Split</div>
+                  <div class="step-card-sub">Stratified 90/10 train-validation split utilized to preserve exact class proportions for deep feature evaluation.</div>
+                </div>
+  
+                <div class="step-card">
+                  <div class="step-card-label">Regularization</div>
+                  <div class="step-card-val">Augmentation</div>
+                  <div class="step-card-sub">Applied during training only to expand dataset variance: ±10° rotation, ±10% shift/zoom, and 5° shear mappings.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 4: Training -->
+        <section id="train">
+          <div class="pipeline-step">
+            <div class="step-num-col">
+              <div class="step-circle">4</div>
+            </div>
+  
+            <div class="step-content">
+              <div class="step-tag">Model Training</div>
+              <div class="step-title">Training the Models</div>
+              <div class="step-desc">We compare two traditional machine learning models, KNN and SVM, with a deep learning model, CNN, for Hiragana classification.</div>
+              
+              <h2 class="prepro-tag">SVM + HOG : </h2>
+              
+              <div class="step-cards">
+                <div class="step-card">
+                  <div class="step-card-label">Imbalance Handling</div>
+                  <div class="step-card-val">Balanced Weights</div>
+                  <div class="step-card-sub">Balanced class weights applied to mitigate the dataset's heavy 15x class imbalance.</div>
+                </div>
+  
+                <div class="step-card">
+                  <div class="step-card-label">Hyperparameter</div>
+                  <div class="step-card-val">C = 0.5 (CV)</div>
+                  <div class="step-card-sub">Regularization parameter selected using robust 5-fold stratified cross-validation.</div>
+                </div>
+  
+                <div class="step-card">
+                  <div class="step-card-label">Probability Mapping</div>
+                  <div class="step-card-val">Platt Scaling</div>
+                  <div class="step-card-sub">Applied to generate calibrated probability scores for real-time confidence tracking.</div>
+                </div>
+  
+                <div class="step-card">
+                  <div class="step-card-label">Final Retraining</div>
+                  <div class="step-card-val">Full Dataset</div>
+                  <div class="step-card-sub">The final SVM model was retrained on the entire training dataset for maximum coverage.</div>
+                </div>
+              </div>
+
+              <h2 class="prepro-tag">PCA + KNN :</h2>
+              
+              <div class="step-cards">
+                <div class="step-card">
+                  <div class="step-card-label">Classifier Setup</div>
+                  <div class="step-card-val">KNN (k=4)</div>
+                  <div class="step-card-sub">Distance-weighted KNN (k=4) was utilized to give closer neighbors a higher influence during classification.</div>
+                </div>
+  
+                <div class="step-card">
+                  <div class="step-card-label">PCA</div>
+                  <div class="step-card-val">60 Components</div>
+                  <div class="step-card-sub">PCA reduced the original 784-dimensional image vectors to 60 principal components while retaining 76.6% of the total variance in the dataset.</div>
+                </div>
+              </div>
+                
+              <h2 class="prepro-tag">Convolutional Neural Network (CNN) :</h2>
+              
+              <div class="step-cards">
+                <div class="step-card">
+                  <div class="step-card-label">Loss & Optimizer</div>
+                  <div class="step-card-val">Adam & CCE</div>
+                  <div class="step-card-sub">Trained using Adam optimizer and categorical cross-entropy loss to optimize multi-class probability vectors.</div>
+                </div>
+  
+                <div class="step-card">
+                  <div class="step-card-label">Hyperparameter</div>
+                  <div class="step-card-val">3 Callbacks</div>
+                  <div class="step-card-sub">EarlyStopping (patience 10) and ReduceLROnPlateau (factor 0.5, patience 5) integrated to control learning dynamics.</div>
+                </div>
+  
+                <div class="step-card">
+                  <div class="step-card-label">Model Evaluation</div>
+                  <div class="step-card-val">Best Checkpoint</div>
+                  <div class="step-card-sub">ModelCheckpoint tracked validation loss, automatically loading the absolute best-performing weights for the final test.</div>
+                </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 5: Evaluation -->
+        <section id="eval">
+          <div class="pipeline-step">
+            <div class="step-num-col">
+              <div class="step-circle">5</div>
+            </div>
+  
+            <div class="step-content">
+              <div class="step-tag">Evaluation</div>
+              <div class="step-title">Model Evaluation</div>
+              <div class="step-desc">All models evaluated on the held-out test set using accuracy, precision, recall, and F1. Confusion matrices revealed where each model struggles. CNN consistently outperforms classical methods, especially on visually complex characters.</div>
+              <div class="eval-grid" style="max-width:600px">
+                <div class="eval-card">
+                  <div class="eval-model">SVM</div>
+                  <div class="eval-score svm">80%</div>
+                  <div class="eval-metrics">
+                    <div class="eval-m-item">
+                      <div class="eval-m-val">78%</div>
+                      <div class="eval-m-label">F1</div>
+                    </div>
+  
+                    <div class="eval-m-item">
+                      <div class="eval-m-val">77%</div>
+                      <div class="eval-m-label">Prec</div>
+                    </div>
+  
+                    <div class="eval-m-item">
+                      <div class="eval-m-val">79%</div>
+                      <div class="eval-m-label">Recall</div>
+                    </div>
+                  </div>
+                </div>
+  
+                <div class="eval-card">
+                  <div class="eval-model">KNN</div>
+                  <div class="eval-score knn">88%</div>
+                  <div class="eval-metrics">
+                    <div class="eval-m-item">
+                      <div class="eval-m-val">87%</div>
+                      <div class="eval-m-label">F1</div>
+                    </div>
+  
+                    <div class="eval-m-item">
+                      <div class="eval-m-val">88%</div>
+                      <div class="eval-m-label">Prec</div>
+                    </div>
+  
+                    <div class="eval-m-item">
+                      <div class="eval-m-val">87%</div>
+                      <div class="eval-m-label">Recall</div>
+                    </div>
+                  </div>
+                </div>
+  
+                <div class="eval-card">
+                  <div class="eval-model">CNN</div>
+                  <div class="eval-score cnn">97%</div>
+                  <div class="eval-metrics">
+                    <div class="eval-m-item">
+                      <div class="eval-m-val">97%</div>
+                      <div class="eval-m-label">F1</div>
+                    </div>
+  
+                    <div class="eval-m-item">
+                      <div class="eval-m-val">97%</div>
+                      <div class="eval-m-label">Prec</div>
+                    </div>
+  
+                    <div class="eval-m-item">
+                      <div class="eval-m-val">96%</div>
+                      <div class="eval-m-label">Recall</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 6: Demo -->
+        <section id="demo">
+          <div class="pipeline-step">
+            <div class="step-num-col">
+              <div class="step-circle">6</div>
+            </div>
+            <div class="step-content">
+              <div class="step-tag">Simulation</div>
+              <div class="step-title">Live Prediction Demo</div>
+              <div class="step-desc">The web app lets you draw directly on a canvas and get real-time predictions from the selected model. As you draw, HiraDraw captures your stroke, converts it into a normalized 28x28 image, and feeds it straight into the AI pipeline to display the top-3 predictions instantly.</div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- TECH STACK -->
+  <section id="tech">
+    <div class="section-inner">
+      <div class="section-label">Technology</div>
+      <h2 class="section-heading">Tech Stack</h2>
+      <p class="section-sub">Built with Python, Flask, and modern ML libraries for the full pipeline.</p>
+
+      <div class="tech-grid">
+        <div class="tech-card">
+          <div class="tech-name">Python 3.11</div>
+          <div class="tech-desc">Core language for data processing, model training, and backend API</div>
+        </div>
+
+        <div class="tech-card">
+          <div class="tech-name">Flask</div>
+          <div class="tech-desc">Lightweight web framework serving the prediction API and HTML templates</div>
+        </div>
+
+        <div class="tech-card">
+          <div class="tech-name">Scikit-learn</div>
+          <div class="tech-desc">SVM and KNN implementations with grid search for hyperparameter tuning</div>
+        </div>
+
+        <div class="tech-card">
+          <div class="tech-name">TensorFlow / Keras</div>
+          <div class="tech-desc">CNN model built with Keras sequential API, trained with Adam optimizer</div>
+        </div>
+
+        <div class="tech-card">
+          <div class="tech-name">NumPy</div>
+          <div class="tech-desc">Image preprocessing pipeline (resize, normalize, center, and flatten)</div>
+        </div>
+
+        <div class="tech-card">
+          <div class="tech-name">Matplotlib / Seaborn</div>
+          <div class="tech-desc">EDA visualizations, confusion matrices, and training loss/accuracy plots</div>
+        </div>
+
+        <div class="tech-card">
+          <div class="tech-name">Paper.js</div>
+          <div class="tech-desc">Smooth canvas drawing library capturing natural handwriting strokes</div>
+        </div>
+
+        <div class="tech-card">
+          <div class="tech-name">Pandas</div>
+          <div class="tech-desc">Dataset loading, EDA tabular analysis, and class balance inspection</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Developer -->
+  <section id="dev">
+    <div class="section-inner">
+      <div class="section-label">Team</div>
+      <h2 class="section-heading">Developer</h2>
+      <p class="section-sub">Get to know the people behind HiraDraw.</p>
+      <div class="tech-grid">
+        <a class="linkedin" href="https://www.linkedin.com/in/william-jovaski/" target="_blank" rel="noopener noreferrer">
+          <div class="tech-card">
+            <img class="dev-photo" src="{{ url_for('static', filename='images/Jojo.jpeg') }}" alt="William Jovaski">
+            <div class="tech-name">William Jovaski - 2802390350</div>
+            <div class="tech-desc">Data Pre-processing</div>
+          </div>
+        </a>
+        <a class="linkedin" href="https://www.linkedin.com/in/anabelle-gabriella-imandjaja/" target="_blank" rel="noopener noreferrer">
+          <div class="tech-card">
+            <img class="dev-photo" src="{{ url_for('static', filename='images/Anabelle.jpeg') }}" alt="Anabelle Gabriella I.">
+            <div class="tech-name">Anabelle Gabriella I. - 2802410213</div>
+            <div class="tech-desc">Data Modelling (SVM, KNN, CNN)</div>
+          </div>
+        </a>
+        <a class="linkedin" href="https://www.linkedin.com/in/kenzie-bellinda/" target="_blank" rel="noopener noreferrer">
+          <div class="tech-card">
+            <img class="dev-photo" src="{{ url_for('static', filename='images/Kenzie.jpeg') }}" alt="Kenzie Bellinda">
+            <div class="tech-name">Kenzie Bellinda - 2802407194</div>
+            <div class="tech-desc">Website Integraion & Deployment</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Hira<span>Draw</span>
+      <div class="footer-text">@2026</div>
+    </div>
+    
+    <div class="footer-text">Final Project Machine Learning (COMP6577001) Even Semester 25/26</div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/home.js') }}"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+artifact_path: file:///d:/Programming/Semester-4/finpro-ml/Updated-Learn-Japanese/mlops/mlruns/2/models/m-9ef14aa662ab4da8bf902d9f569b4266/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.11.15
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.0
+    skops_trusted_types: null
+mlflow_version: 3.13.0
+model_id: m-9ef14aa662ab4da8bf902d9f569b4266
+model_size_bytes: 510112
+model_uuid: m-9ef14aa662ab4da8bf902d9f569b4266
+prompts: null
+run_id: ae73b43e5b544389ac3ad375481636df
+utc_time_created: '2026-06-03 15:22:04.362524'
